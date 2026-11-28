@@ -1,0 +1,19 @@
+{
+  "name": "smart-plug-app",
+  "version": "1.0.0",
+  "description": "Couche application du Smart Plug IoT : supervision, historique, alertes et commande à distance",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.21.1",
+    "mqtt": "^5.10.1",
+    "ws": "^8.18.0"
+  },
+  "license": "MIT"
+}

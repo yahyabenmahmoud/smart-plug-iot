@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Plug · Supervision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Smart Plug</h1>
+    <p class="sub">Supervision de la prise · ISET Tozeur</p>
+  </div>
+  <div class="status">
+    <span id="conn" class="pill off">Hors ligne</span>
+    <span id="source" class="pill">—</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero card">
+    <div class="power">
+      <span class="label">Puissance instantanée</span>
+      <div class="big"><span id="p">0</span><small>W</small></div>
+      <div class="relay">
+        <button id="relayBtn" class="switch" role="switch" aria-checked="true" aria-label="Alimentation de la prise"><span></span></button>
+        <div><strong id="relayTxt">Prise allumée</strong><div class="muted" id="relayNote">Commande à distance</div></div>
+      </div>
+    </div>
+    <div class="live"><canvas id="liveChart" aria-label="Puissance des 60 dernières secondes" role="img"></canvas></div>
+  </section>
+
+  <section class="kpis">
+    <article class="card kpi"><span class="label">Tension</span><b id="v">—</b><small>V</small></article>
+    <article class="card kpi"><span class="label">Courant</span><b id="i">—</b><small>A</small></article>
+    <article class="card kpi"><span class="label">Température</span><b id="t">—</b><small>°C</small></article>
+    <article class="card kpi"><span class="label">Énergie aujourd'hui</span><b id="today">—</b><small>kWh</small></article>
+    <article class="card kpi"><span class="label">Coût estimé</span><b id="cost">—</b><small>TND</small></article>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <div class="row">
+        <h2>Historique</h2>
+        <div class="seg" id="rangeSeg">
+          <button data-r="1h" class="on">1 h</button><button data-r="24h">24 h</button><button data-r="7d">7 jours</button>
+        </div>
+      </div>
+      <div class="seg metrics" id="metricSeg">
+        <button data-m="p" class="on">Puissance</button><button data-m="v">Tension</button>
+        <button data-m="i">Courant</button><button data-m="temp">Température</button>
+      </div>
+      <div class="chartbox"><canvas id="histChart"></canvas></div>
+    </article>
+
+    <article class="card">
+      <div class="row"><h2>Alertes</h2><span class="muted" id="alertCount"></span></div>
+      <ul id="alerts" class="alerts"></ul>
+      <details class="tests">
+        <summary>Tester les alertes (simulation)</summary>
+        <div class="testbtns">
+          <button data-sim="tension">Surtension</button><button data-sim="courant">Surintensité</button>
+          <button data-sim="temperature">Surchauffe</button><button data-sim="inhabituelle">Conso. inhabituelle</button>
+        </div>
+      </details>
+    </article>
+  </section>
+</main>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
